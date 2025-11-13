@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MindMate Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+                 <h1>Welcome to MindMate 🌿</h1>
+
+  <form id="journalForm">
+    <textarea id="text" placeholder="How are you feeling today?" required></textarea>
+    <select id="mood">
+      <option>Happy</option>
+      <option>Calm</option>
+      <option>Neutral</option>
+      <option>Anxious</option>
+      <option>Sad</option>
+    </select>
+    <button type="submit">Save Entry</button>
+  </form>
+
+  <!-- 🌿 Journal Section -->
+<div class="card journal-card">
+    <h2>Your Journal Entries</h2>
+    <button id="toggleJournal" class="btn small-btn">📘 View Journal History</button>
+
+    <div id="journalDropdown" style="display:none; margin-top:15px;">
+        <h3>Your Previous Entries</h3>
+        <div id="entriesList"></div>
+    </div>
+</div>
+
+  <!-- 🤖 Chat with MindMate -->
+<div class="chat-section">
+  <h3>
+    Chat with your MINDMATE😊
+    <button id="toggleChatBtn" class="toggle-btn">Open Chat 💬</button>
+  </h3>
+
+  <div id="chatContainer" class="collapsed">
+    <div id="messages" class="chat-box"></div>
+
+    <form id="chatForm" class="chat-form">
+      <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<hr>
+<!-- 🌈 Mood Tracker -->
+<section id="moodTrackerSection" 
+    style="max-width: 900px; margin: 40px auto;">
+
+    <div style="
+        background: linear-gradient(135deg, #f0e9ff, #e8ddff);
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    ">
+        <h2 style="
+            text-align: center; 
+            color: #4b3ca7; 
+            font-weight: 700;
+            margin-bottom: 20px;
+        ">
+            📊 Mood Tracker
+        </h2>
+
+        <div style="text-align:center;">
+            <canvas id="moodChart" height="120"></canvas>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+
+<button id="logoutBtn" style="
+  background-color:#6c5ce7;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  float:right;
+  margin:10px;
+">
+  🚪 Logout
+</button>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

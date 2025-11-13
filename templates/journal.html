@@ -1,0 +1,26 @@
+from flask import Blueprint, request, jsonify
+from db import journals
+
+journal_bp = Blueprint("journal_bp", __name__)
+
+@journal_bp.route("/", methods=["POST"])
+def add_journal():
+    data = request.get_json()
+    text = data.get("text")
+    mood = data.get("mood")
+    email = data.get("email")
+
+    if not all([text, mood, email]):
+        return jsonify({"error": "Missing fields"}), 400
+
+    journal = {"text": text, "mood": mood, "email": email}
+    journals.insert_one(journal)
+    print(f"✅ Saved journal for {email}: {mood} - {text[:30]}")
+    return jsonify({"message": "Journal entry saved successfully!"}), 201
+
+
+@journal_bp.route("/<email>", methods=["GET"])
+def get_journals(email):
+    user_entries = list(journals.find({"email": email}, {"_id": 0}))
+    print(f"📤 Sending {len(user_entries)} entries for: {email}")
+    return jsonify(user_entries)

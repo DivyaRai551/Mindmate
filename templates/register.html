@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>🌱 Join MindMate</h2>
+    <p class="subtitle">Let’s begin your journey to calm and happiness 🧘‍♀️</p>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Your full name" required>
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Choose a password" required>
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account?
+      <a href="/login">Login</a>
+    </p>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+{% endblock %}

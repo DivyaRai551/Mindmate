@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Insights{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+{% block content %}
+<div class="card p-4 shadow">
+  <canvas id="moodChart" height="120"></canvas>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+requireAuth();
+const score = m => ({Happy:5, Calm:4, Neutral:3, Anxious:2, Sad:1, Angry:1}[m]||3);
+(async ()=>{
+  const r = await fetch("/api/journals/", { headers: authHeaders() });
+  const data = (await r.json()).reverse();
+  const labels = data.map(e=>new Date(e.date).toLocaleDateString());
+  const values = data.map(e=>score(e.mood));
+  new Chart(document.getElementById("moodChart"), {
+    type: 'line',
+    data: { labels, datasets: [{ label:'Mood Trend', data: values }] }
+  });
+})();
+</script>
+{% endblock %}

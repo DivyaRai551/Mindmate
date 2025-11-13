@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Chatbot{% endblock %}
+{% block content %}
+<div class="card p-4 shadow">
+  <div id="chatbox" class="border rounded p-3 bg-white mb-3" style="height:420px; overflow:auto;"></div>
+  <form id="chatForm" class="d-flex">
+    <input id="msg" class="form-control me-2" placeholder="Type your message..." required>
+    <button class="btn btn-primary">Send</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const box = document.getElementById("chatbox");
+function add(who, text){
+  const wrap = document.createElement("div");
+  wrap.className = who==="user" ? "text-end text-primary mb-2" : "text-start text-dark mb-2";
+  wrap.textContent = text;
+  box.appendChild(wrap); box.scrollTop = box.scrollHeight;
+}
+add("bot","Hi! I’m MindMate 😊 How are you feeling today?");
+chatForm.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const message = msg.value.trim(); if(!message) return;
+  add("user", message); msg.value="";
+  const r = await fetch("/api/chat/", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message})});
+  const d = await r.json(); add("bot", d.reply);
+});
+</script>
+{% endblock %}
